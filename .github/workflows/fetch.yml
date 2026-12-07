@@ -1,0 +1,25 @@
+name: fetch-dukascopy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install requests
+        run: pip install requests
+      - name: Fetch and build CSV
+        run: python fetch.py
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dukascopy-csv
+          path: out/
+          compression-level: 9
+          retention-days: 3
